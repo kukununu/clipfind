@@ -1,0 +1,5 @@
+{
+  "total": 14,
+  "passed": 14,
+  "scope": "API regression tests; model calls mocked where indicated."
+}

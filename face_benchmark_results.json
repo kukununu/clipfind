@@ -1,0 +1,1048 @@
+{
+  "protocol": "clipfind-face-fixture-v1",
+  "scope": "Synthetic alterations of two public or consented identities; not production accuracy.",
+  "sources_reuse_enrollment_portraits": [
+    true,
+    true
+  ],
+  "environment": {
+    "os": "Windows",
+    "python": "3.12.10",
+    "opencv": "5.1.0"
+  },
+  "cosine_threshold": 0.45,
+  "seconds_of_video": 42,
+  "sampled_frames_per_reference": 42,
+  "wall_seconds_including_model_load": {
+    "A": 0.782,
+    "B": 0.806
+  },
+  "overall": {
+    "tp": 38,
+    "tn": 40,
+    "fp": 0,
+    "fn": 6,
+    "positive": 44,
+    "negative": 40,
+    "precision": 1.0,
+    "recall": 0.8636
+  },
+  "by_group": {
+    "negative": {
+      "tp": 0,
+      "tn": 4,
+      "fp": 0,
+      "fn": 0,
+      "positive": 0,
+      "negative": 4,
+      "precision": null,
+      "recall": null
+    },
+    "baseline": {
+      "tp": 2,
+      "tn": 2,
+      "fp": 0,
+      "fn": 0,
+      "positive": 2,
+      "negative": 2,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "lighting": {
+      "tp": 8,
+      "tn": 8,
+      "fp": 0,
+      "fn": 0,
+      "positive": 8,
+      "negative": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "scale": {
+      "tp": 6,
+      "tn": 8,
+      "fp": 0,
+      "fn": 2,
+      "positive": 8,
+      "negative": 8,
+      "precision": 1.0,
+      "recall": 0.75
+    },
+    "blur": {
+      "tp": 4,
+      "tn": 6,
+      "fp": 0,
+      "fn": 2,
+      "positive": 6,
+      "negative": 6,
+      "precision": 1.0,
+      "recall": 0.6667
+    },
+    "roll": {
+      "tp": 4,
+      "tn": 4,
+      "fp": 0,
+      "fn": 0,
+      "positive": 4,
+      "negative": 4,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "occlusion": {
+      "tp": 6,
+      "tn": 6,
+      "fp": 0,
+      "fn": 0,
+      "positive": 6,
+      "negative": 6,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "combined": {
+      "tp": 0,
+      "tn": 2,
+      "fp": 0,
+      "fn": 2,
+      "positive": 2,
+      "negative": 2,
+      "precision": null,
+      "recall": 0.0
+    },
+    "group": {
+      "tp": 8,
+      "tn": 0,
+      "fp": 0,
+      "fn": 0,
+      "positive": 8,
+      "negative": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "rows": [
+    {
+      "target": "A",
+      "second": 0,
+      "group": "negative",
+      "label": "blank",
+      "visible": [],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 1,
+      "group": "negative",
+      "label": "random texture",
+      "visible": [],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 2,
+      "group": "baseline",
+      "label": "even light",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 3,
+      "group": "lighting",
+      "label": "dim (55% brightness)",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 4,
+      "group": "lighting",
+      "label": "very dim (25% brightness)",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 5,
+      "group": "lighting",
+      "label": "bright (135% + 12)",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 6,
+      "group": "lighting",
+      "label": "one side shadow",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 7,
+      "group": "scale",
+      "label": "face width ~99px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 8,
+      "group": "scale",
+      "label": "face width ~64px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 9,
+      "group": "scale",
+      "label": "face width ~36px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 10,
+      "group": "scale",
+      "label": "face width ~24px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 11,
+      "group": "blur",
+      "label": "Gaussian sigma=2px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 12,
+      "group": "blur",
+      "label": "Gaussian sigma=5px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 13,
+      "group": "blur",
+      "label": "Gaussian sigma=10px",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 14,
+      "group": "roll",
+      "label": "tilt left 24 degrees",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 15,
+      "group": "roll",
+      "label": "tilt right 24 degrees",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 16,
+      "group": "occlusion",
+      "label": "upper 25% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 17,
+      "group": "occlusion",
+      "label": "lower 35% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 18,
+      "group": "occlusion",
+      "label": "lower 55% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 19,
+      "group": "combined",
+      "label": "small + dim + blurred",
+      "visible": [
+        "A"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 20,
+      "group": "baseline",
+      "label": "even light",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 21,
+      "group": "lighting",
+      "label": "dim (55% brightness)",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 22,
+      "group": "lighting",
+      "label": "very dim (25% brightness)",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 23,
+      "group": "lighting",
+      "label": "bright (135% + 12)",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 24,
+      "group": "lighting",
+      "label": "one side shadow",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 25,
+      "group": "scale",
+      "label": "face width ~99px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 26,
+      "group": "scale",
+      "label": "face width ~64px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 27,
+      "group": "scale",
+      "label": "face width ~36px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 28,
+      "group": "scale",
+      "label": "face width ~24px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 29,
+      "group": "blur",
+      "label": "Gaussian sigma=2px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 30,
+      "group": "blur",
+      "label": "Gaussian sigma=5px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 31,
+      "group": "blur",
+      "label": "Gaussian sigma=10px",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 32,
+      "group": "roll",
+      "label": "tilt left 24 degrees",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 33,
+      "group": "roll",
+      "label": "tilt right 24 degrees",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 34,
+      "group": "occlusion",
+      "label": "upper 25% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 35,
+      "group": "occlusion",
+      "label": "lower 35% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 36,
+      "group": "occlusion",
+      "label": "lower 55% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 37,
+      "group": "combined",
+      "label": "small + dim + blurred",
+      "visible": [
+        "B"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "A",
+      "second": 38,
+      "group": "group",
+      "label": "A left, B right",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 39,
+      "group": "group",
+      "label": "B left, A right",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 40,
+      "group": "group",
+      "label": "A small, B close",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "A",
+      "second": 41,
+      "group": "group",
+      "label": "B small, A close",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 0,
+      "group": "negative",
+      "label": "blank",
+      "visible": [],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 1,
+      "group": "negative",
+      "label": "random texture",
+      "visible": [],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 2,
+      "group": "baseline",
+      "label": "even light",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 3,
+      "group": "lighting",
+      "label": "dim (55% brightness)",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 4,
+      "group": "lighting",
+      "label": "very dim (25% brightness)",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 5,
+      "group": "lighting",
+      "label": "bright (135% + 12)",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 6,
+      "group": "lighting",
+      "label": "one side shadow",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 7,
+      "group": "scale",
+      "label": "face width ~99px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 8,
+      "group": "scale",
+      "label": "face width ~64px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 9,
+      "group": "scale",
+      "label": "face width ~36px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 10,
+      "group": "scale",
+      "label": "face width ~24px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 11,
+      "group": "blur",
+      "label": "Gaussian sigma=2px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 12,
+      "group": "blur",
+      "label": "Gaussian sigma=5px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 13,
+      "group": "blur",
+      "label": "Gaussian sigma=10px",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 14,
+      "group": "roll",
+      "label": "tilt left 24 degrees",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 15,
+      "group": "roll",
+      "label": "tilt right 24 degrees",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 16,
+      "group": "occlusion",
+      "label": "upper 25% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 17,
+      "group": "occlusion",
+      "label": "lower 35% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 18,
+      "group": "occlusion",
+      "label": "lower 55% covered",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 19,
+      "group": "combined",
+      "label": "small + dim + blurred",
+      "visible": [
+        "A"
+      ],
+      "expected": false,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 20,
+      "group": "baseline",
+      "label": "even light",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 21,
+      "group": "lighting",
+      "label": "dim (55% brightness)",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 22,
+      "group": "lighting",
+      "label": "very dim (25% brightness)",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 23,
+      "group": "lighting",
+      "label": "bright (135% + 12)",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 24,
+      "group": "lighting",
+      "label": "one side shadow",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 25,
+      "group": "scale",
+      "label": "face width ~99px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 26,
+      "group": "scale",
+      "label": "face width ~64px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 27,
+      "group": "scale",
+      "label": "face width ~36px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 28,
+      "group": "scale",
+      "label": "face width ~24px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 29,
+      "group": "blur",
+      "label": "Gaussian sigma=2px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 30,
+      "group": "blur",
+      "label": "Gaussian sigma=5px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 31,
+      "group": "blur",
+      "label": "Gaussian sigma=10px",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 32,
+      "group": "roll",
+      "label": "tilt left 24 degrees",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 33,
+      "group": "roll",
+      "label": "tilt right 24 degrees",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 34,
+      "group": "occlusion",
+      "label": "upper 25% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 35,
+      "group": "occlusion",
+      "label": "lower 35% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 36,
+      "group": "occlusion",
+      "label": "lower 55% covered",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 37,
+      "group": "combined",
+      "label": "small + dim + blurred",
+      "visible": [
+        "B"
+      ],
+      "expected": true,
+      "matched": false
+    },
+    {
+      "target": "B",
+      "second": 38,
+      "group": "group",
+      "label": "A left, B right",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 39,
+      "group": "group",
+      "label": "B left, A right",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 40,
+      "group": "group",
+      "label": "A small, B close",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    },
+    {
+      "target": "B",
+      "second": 41,
+      "group": "group",
+      "label": "B small, A close",
+      "visible": [
+        "A",
+        "B"
+      ],
+      "expected": true,
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,461 @@
+{
+  "scope": "Manually constructed 16 text passages and 15 query/target pairs; not ASR accuracy, production data or proof of generalization. A given query can have additional plausible results.",
+  "passages": 16,
+  "metrics": {
+    "exact": {
+      "hits1": 3,
+      "hits3": 3,
+      "cases": 15,
+      "by_target_type": {
+        "semantic": {
+          "hits1": 0,
+          "hits3": 0,
+          "cases": 6
+        },
+        "exact": {
+          "hits1": 3,
+          "hits3": 3,
+          "cases": 3
+        },
+        "forms": {
+          "hits1": 0,
+          "hits3": 0,
+          "cases": 6
+        }
+      },
+      "details": [
+        {
+          "query": "почему выросла цена",
+          "lang": "ru",
+          "expected": 0,
+          "indices": [],
+          "ms": 0.089
+        },
+        {
+          "query": "баға неге өсті",
+          "lang": "kk",
+          "expected": 0,
+          "indices": [],
+          "ms": 0.053
+        },
+        {
+          "query": "зачем люди стоят на вокзале",
+          "lang": "ru",
+          "expected": 1,
+          "indices": [],
+          "ms": 0.048
+        },
+        {
+          "query": "Why did the vehicle stop before it arrived?",
+          "lang": "en",
+          "expected": 9,
+          "indices": [],
+          "ms": 0.046
+        },
+        {
+          "query": "қалада жаңа медициналық мекеме бар ма",
+          "lang": "kk",
+          "expected": 13,
+          "indices": [],
+          "ms": 0.046
+        },
+        {
+          "query": "what happens if the road is blocked",
+          "lang": "en",
+          "expected": 11,
+          "indices": [],
+          "ms": 0.046
+        },
+        {
+          "query": "Мектепте жаңа кітаптар бар",
+          "lang": "kk",
+          "expected": 2,
+          "indices": [
+            2
+          ],
+          "ms": 0.053
+        },
+        {
+          "query": "We visited the school",
+          "lang": "en",
+          "expected": 3,
+          "indices": [
+            3
+          ],
+          "ms": 0.051
+        },
+        {
+          "query": "На встрече участники",
+          "lang": "ru",
+          "expected": 14,
+          "indices": [
+            14
+          ],
+          "ms": 0.051
+        },
+        {
+          "query": "шахматами",
+          "lang": "ru",
+          "expected": 6,
+          "indices": [],
+          "ms": 0.05
+        },
+        {
+          "query": "по отделениям банка",
+          "lang": "ru",
+          "expected": 7,
+          "indices": [],
+          "ms": 0.048
+        },
+        {
+          "query": "у курьеров",
+          "lang": "ru",
+          "expected": 4,
+          "indices": [],
+          "ms": 0.049
+        },
+        {
+          "query": "мектеп бюджетін",
+          "lang": "mixed",
+          "expected": 10,
+          "indices": [],
+          "ms": 0.059
+        },
+        {
+          "query": "кітап",
+          "lang": "kk",
+          "expected": 8,
+          "indices": [],
+          "ms": 0.05
+        },
+        {
+          "query": "child studying",
+          "lang": "en",
+          "expected": 15,
+          "indices": [],
+          "ms": 0.049
+        }
+      ]
+    },
+    "forms": {
+      "hits1": 8,
+      "hits3": 9,
+      "cases": 15,
+      "by_target_type": {
+        "semantic": {
+          "hits1": 0,
+          "hits3": 0,
+          "cases": 6
+        },
+        "exact": {
+          "hits1": 3,
+          "hits3": 3,
+          "cases": 3
+        },
+        "forms": {
+          "hits1": 5,
+          "hits3": 6,
+          "cases": 6
+        }
+      },
+      "details": [
+        {
+          "query": "почему выросла цена",
+          "lang": "ru",
+          "expected": 0,
+          "indices": [],
+          "ms": 0.672
+        },
+        {
+          "query": "баға неге өсті",
+          "lang": "kk",
+          "expected": 0,
+          "indices": [],
+          "ms": 0.453
+        },
+        {
+          "query": "зачем люди стоят на вокзале",
+          "lang": "ru",
+          "expected": 1,
+          "indices": [],
+          "ms": 0.141
+        },
+        {
+          "query": "Why did the vehicle stop before it arrived?",
+          "lang": "en",
+          "expected": 9,
+          "indices": [],
+          "ms": 0.29
+        },
+        {
+          "query": "қалада жаңа медициналық мекеме бар ма",
+          "lang": "kk",
+          "expected": 13,
+          "indices": [],
+          "ms": 0.14
+        },
+        {
+          "query": "what happens if the road is blocked",
+          "lang": "en",
+          "expected": 11,
+          "indices": [],
+          "ms": 0.1
+        },
+        {
+          "query": "Мектепте жаңа кітаптар бар",
+          "lang": "kk",
+          "expected": 2,
+          "indices": [
+            2
+          ],
+          "ms": 0.101
+        },
+        {
+          "query": "We visited the school",
+          "lang": "en",
+          "expected": 3,
+          "indices": [
+            3
+          ],
+          "ms": 0.082
+        },
+        {
+          "query": "На встрече участники",
+          "lang": "ru",
+          "expected": 14,
+          "indices": [
+            14
+          ],
+          "ms": 0.085
+        },
+        {
+          "query": "шахматами",
+          "lang": "ru",
+          "expected": 6,
+          "indices": [
+            6
+          ],
+          "ms": 0.098
+        },
+        {
+          "query": "по отделениям банка",
+          "lang": "ru",
+          "expected": 7,
+          "indices": [
+            7
+          ],
+          "ms": 0.117
+        },
+        {
+          "query": "у курьеров",
+          "lang": "ru",
+          "expected": 4,
+          "indices": [
+            4
+          ],
+          "ms": 0.093
+        },
+        {
+          "query": "мектеп бюджетін",
+          "lang": "mixed",
+          "expected": 10,
+          "indices": [
+            10
+          ],
+          "ms": 0.8
+        },
+        {
+          "query": "кітап",
+          "lang": "kk",
+          "expected": 8,
+          "indices": [
+            2,
+            8
+          ],
+          "ms": 0.091
+        },
+        {
+          "query": "child studying",
+          "lang": "en",
+          "expected": 15,
+          "indices": [
+            15
+          ],
+          "ms": 0.094
+        }
+      ]
+    },
+    "semantic": {
+      "hits1": 13,
+      "hits3": 14,
+      "cases": 15,
+      "by_target_type": {
+        "semantic": {
+          "hits1": 5,
+          "hits3": 5,
+          "cases": 6
+        },
+        "exact": {
+          "hits1": 3,
+          "hits3": 3,
+          "cases": 3
+        },
+        "forms": {
+          "hits1": 5,
+          "hits3": 6,
+          "cases": 6
+        }
+      },
+      "details": [
+        {
+          "query": "почему выросла цена",
+          "lang": "ru",
+          "expected": 0,
+          "indices": [
+            0,
+            5
+          ],
+          "ms": 1605.306
+        },
+        {
+          "query": "баға неге өсті",
+          "lang": "kk",
+          "expected": 0,
+          "indices": [
+            0,
+            5
+          ],
+          "ms": 6.587
+        },
+        {
+          "query": "зачем люди стоят на вокзале",
+          "lang": "ru",
+          "expected": 1,
+          "indices": [
+            1
+          ],
+          "ms": 5.559
+        },
+        {
+          "query": "Why did the vehicle stop before it arrived?",
+          "lang": "en",
+          "expected": 9,
+          "indices": [],
+          "ms": 6.02
+        },
+        {
+          "query": "қалада жаңа медициналық мекеме бар ма",
+          "lang": "kk",
+          "expected": 13,
+          "indices": [
+            13
+          ],
+          "ms": 7.385
+        },
+        {
+          "query": "what happens if the road is blocked",
+          "lang": "en",
+          "expected": 11,
+          "indices": [
+            11
+          ],
+          "ms": 6.772
+        },
+        {
+          "query": "Мектепте жаңа кітаптар бар",
+          "lang": "kk",
+          "expected": 2,
+          "indices": [
+            2,
+            8
+          ],
+          "ms": 5.072
+        },
+        {
+          "query": "We visited the school",
+          "lang": "en",
+          "expected": 3,
+          "indices": [
+            3,
+            10,
+            2
+          ],
+          "ms": 6.091
+        },
+        {
+          "query": "На встрече участники",
+          "lang": "ru",
+          "expected": 14,
+          "indices": [
+            14,
+            10,
+            6
+          ],
+          "ms": 4.839
+        },
+        {
+          "query": "шахматами",
+          "lang": "ru",
+          "expected": 6,
+          "indices": [
+            6
+          ],
+          "ms": 4.888
+        },
+        {
+          "query": "по отделениям банка",
+          "lang": "ru",
+          "expected": 7,
+          "indices": [
+            7,
+            0
+          ],
+          "ms": 5.405
+        },
+        {
+          "query": "у курьеров",
+          "lang": "ru",
+          "expected": 4,
+          "indices": [
+            4,
+            0,
+            7
+          ],
+          "ms": 5.664
+        },
+        {
+          "query": "мектеп бюджетін",
+          "lang": "mixed",
+          "expected": 10,
+          "indices": [
+            10,
+            3
+          ],
+          "ms": 4.964
+        },
+        {
+          "query": "кітап",
+          "lang": "kk",
+          "expected": 8,
+          "indices": [
+            2,
+            8,
+            12
+          ],
+          "ms": 5.105
+        },
+        {
+          "query": "child studying",
+          "lang": "en",
+          "expected": 15,
+          "indices": [
+            15,
+            8,
+            2
+          ],
+          "ms": 4.846
+        }
+      ]
+    }
+  }
+}

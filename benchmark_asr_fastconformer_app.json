@@ -1,0 +1,183 @@
+{
+  "title": "FastConformer in ClipFind (Kazakh VAD pipeline)",
+  "dataset_url": "https://huggingface.co/datasets/google/fleurs",
+  "dataset_revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "scope": "Same 12 Kazakh FLEURS read-speech clips; production VAD segmentation and CPU CTC. ASR/VAD only, no upload or FFmpeg/source conversion time. CPU shared with other local benchmarks for this run; timing descriptive only. Not mixed, independent interview, or representative data.",
+  "test_seconds_by_language": {
+    "kk": {
+      "summary": {
+        "clips": 12,
+        "words": 228,
+        "word_errors": 32,
+        "chars": 1444,
+        "char_errors": 81,
+        "wer": 0.14035,
+        "cer": 0.05609,
+        "audio_seconds": 205.02,
+        "inference_seconds": 2.932,
+        "rtf": 0.0143,
+        "keyword_hits": 10,
+        "keyword_queries": 12,
+        "nonempty_hypotheses": 12
+      },
+      "records": [
+        {
+          "sample": "10021401141536914918.wav",
+          "sentence": "1788",
+          "words": 21,
+          "word_errors": 0,
+          "chars": 164,
+          "char_errors": 0,
+          "audio_seconds": 14.88,
+          "wall_seconds": 0.2851,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 2
+        },
+        {
+          "sample": "1003383318376154990.wav",
+          "sentence": "1749",
+          "words": 20,
+          "word_errors": 5,
+          "chars": 132,
+          "char_errors": 22,
+          "audio_seconds": 24.36,
+          "wall_seconds": 0.3398,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 4
+        },
+        {
+          "sample": "10037546300559313240.wav",
+          "sentence": "1701",
+          "words": 16,
+          "word_errors": 3,
+          "chars": 87,
+          "char_errors": 6,
+          "audio_seconds": 16.44,
+          "wall_seconds": 0.2312,
+          "keyword_hit": false,
+          "nonempty": true,
+          "segments": 3
+        },
+        {
+          "sample": "10061467512061153556.wav",
+          "sentence": "1846",
+          "words": 18,
+          "word_errors": 4,
+          "chars": 93,
+          "char_errors": 9,
+          "audio_seconds": 11.82,
+          "wall_seconds": 0.1579,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 2
+        },
+        {
+          "sample": "10073664227931087254.wav",
+          "sentence": "1975",
+          "words": 19,
+          "word_errors": 2,
+          "chars": 88,
+          "char_errors": 8,
+          "audio_seconds": 17.34,
+          "wall_seconds": 0.2405,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 3
+        },
+        {
+          "sample": "10082197291459127688.wav",
+          "sentence": "1708",
+          "words": 23,
+          "word_errors": 7,
+          "chars": 126,
+          "char_errors": 12,
+          "audio_seconds": 17.58,
+          "wall_seconds": 0.2545,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 2
+        },
+        {
+          "sample": "10100303865560585719.wav",
+          "sentence": "1994",
+          "words": 16,
+          "word_errors": 0,
+          "chars": 90,
+          "char_errors": 0,
+          "audio_seconds": 16.08,
+          "wall_seconds": 0.1889,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 2
+        },
+        {
+          "sample": "1010591069197116474.wav",
+          "sentence": "1956",
+          "words": 18,
+          "word_errors": 3,
+          "chars": 134,
+          "char_errors": 7,
+          "audio_seconds": 13.56,
+          "wall_seconds": 0.222,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 1
+        },
+        {
+          "sample": "1012620404977445825.wav",
+          "sentence": "1965",
+          "words": 15,
+          "word_errors": 1,
+          "chars": 120,
+          "char_errors": 1,
+          "audio_seconds": 19.44,
+          "wall_seconds": 0.2779,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 5
+        },
+        {
+          "sample": "1014183574407588358.wav",
+          "sentence": "1706",
+          "words": 20,
+          "word_errors": 3,
+          "chars": 143,
+          "char_errors": 8,
+          "audio_seconds": 23.88,
+          "wall_seconds": 0.3269,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 4
+        },
+        {
+          "sample": "10194127518101306753.wav",
+          "sentence": "1886",
+          "words": 16,
+          "word_errors": 0,
+          "chars": 91,
+          "char_errors": 0,
+          "audio_seconds": 10.44,
+          "wall_seconds": 0.1609,
+          "keyword_hit": true,
+          "nonempty": true,
+          "segments": 1
+        },
+        {
+          "sample": "10199477688288578583.wav",
+          "sentence": "1859",
+          "words": 26,
+          "word_errors": 4,
+          "chars": 176,
+          "char_errors": 8,
+          "audio_seconds": 19.2,
+          "wall_seconds": 0.2459,
+          "keyword_hit": false,
+          "nonempty": true,
+          "segments": 1
+        }
+      ]
+    }
+  }
+}

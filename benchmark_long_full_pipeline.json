@@ -1,0 +1,32 @@
+{
+  "source": "https://images.nasa.gov/details/iss071m262291359_Interviews_with_Expedition_71-72_Flight_Engineer_Don_Pettit_240816",
+  "publisher_captions": "https://images-assets.nasa.gov/video/iss071m262291359_Interviews_with_Expedition_71-72_Flight_Engineer_Don_Pettit_240816/iss071m262291359_Interviews_with_Expedition_71-72_Flight_Engineer_Don_Pettit_240816.srt",
+  "caption_note": "Publisher captions; not independently verified as human. Compared complete subtitle cues inside the long video and machine segments inside their overall scope. Label conventions and clipping boundaries affect result.",
+  "language": "en",
+  "scope": "Entire 15-minute continuous NASA excerpt submitted once to production ClipFind code with VAD and Whisper Turbo, then three caption-anchored searches and MP4 export of found ranges; no browser think time. Search queries chosen from source captions independently of ClipFind transcript, not paraphrases.",
+  "video_seconds": 900.0,
+  "upload_and_asr_seconds": 120.58,
+  "transcript_segments": 91,
+  "publisher_caption_words": 1209,
+  "edits": 326,
+  "wer_against_publisher_captions": 0.269644,
+  "checks": [
+    {
+      "gold_start": 214.47,
+      "target_in_top3": false,
+      "local_search_seconds": 1.505
+    },
+    {
+      "gold_start": 544.07,
+      "target_in_top3": false,
+      "local_search_seconds": 0.008
+    },
+    {
+      "gold_start": 846.07,
+      "target_in_top3": false,
+      "local_search_seconds": 0.008
+    }
+  ],
+  "source_unchanged": true,
+  "generated_media_removed": true
+}
