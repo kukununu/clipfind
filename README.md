@@ -1,53 +1,53 @@
 # ClipFind
 
-[Қазақша толық нұсқа](README.kk.md)
+English · [Русский](README.ru.md) · [Қазақша](README.kk.md)
 
-**Локальный поиск по речи в видео.** Загрузите запись, найдите нужную реплику и скачайте фрагмент в MP4. ClipFind работает в браузере, а видео, звук, расшифровка и поисковые запросы обрабатываются на вашем компьютере.
+**Find spoken moments in video and export them as clips.** Load a recording, search the transcript, jump to the matching timestamp, and download an MP4. ClipFind runs in your browser and processes the media and search queries on your own computer.
 
-**Қазақша:** ClipFind бейнедегі сөйлеуді мәтінге айналдырады. Қажет сөзді тауып, бейненің сол тұсын ашуға және үзіндіні MP4 форматында жүктеп алуға болады. Бейне мен мәтін өз компьютеріңізде өңделеді.
+[![ClipFind showing a transcript match and its timestamp](demo/preview.png)](demo/clipfind-demo.mp4)
 
-[![ClipFind: поиск по расшифровке с таймкодом](demo/preview.png)](demo/clipfind-demo.mp4)
+[Watch a short demo](demo/clipfind-demo.mp4) · [Benchmarks and limitations (Russian)](benchmarks/README.md)
 
-[Смотреть короткое демо](demo/clipfind-demo.mp4) · [Замеры и ограничения](benchmarks/README.md)
-
-## От записи до клипа
+## From recording to clip
 
 ```mermaid
 flowchart LR
-    A["Браузер: загрузка видео"] --> B["FastAPI: локальная рабочая копия"]
-    B --> C["FFmpeg: моно, 16 кГц"]
-    C --> D["VAD + модель речи"]
-    D --> E["Расшифровка с таймкодами"]
-    E --> F["Точный поиск, словоформы или поиск по смыслу"]
-    F --> G["Переход к реплике"]
-    G --> H["FFmpeg: отдельный MP4"]
-    B --> I["Опционально: лицо в кадре по фото"]
+    A["Browser: upload a video"] --> B["FastAPI: local working copy"]
+    B --> C["FFmpeg: mono audio at 16 kHz"]
+    C --> D["Voice activity detection and speech recognition"]
+    D --> E["Timestamped transcript"]
+    E --> F["Exact, word-form or semantic search"]
+    F --> G["Jump to the match"]
+    G --> H["FFmpeg: export an MP4 clip"]
+    B --> I["Optional: find a face using a reference photo"]
 ```
 
-1. Выберите MP4, MOV или WebM и язык записи. Для надёжного просмотра в браузере лучше MP4 с H.264/AAC.
-2. Найдите фразу или имя **в расшифровке**. Можно искать точное совпадение, распространённые словоформы или похожие по смыслу реплики. Щелчок по таймкоду переносит к месту в видео.
-3. Нажмите «Вырезать», задайте границы и скачайте MP4. Один клип может длиться от 0,2 секунды до 5 минут. Исходный файл не изменяется.
+1. Choose an MP4, MOV, or WebM file and select the spoken language. H.264 video with AAC audio in an MP4 container is the most reliable option for browser playback.
+2. Search for a phrase or name **in the transcript**. Use exact matches, common word forms, or similar meanings. Click a timestamp to jump to that part of the video.
+3. Choose **Вырезать** (Cut), set the start and end, and download an MP4. Clips can be 0.2 seconds to 5 minutes long. The original file is not modified.
 
-Поиск имени отвечает на вопрос **«где это имя произнесли?»**, а фильтр по отдельному фото — **«где этот человек виден?»**. Фильтр не знает имён, не определяет говорящего и не используется для аутентификации. ClipFind не разделяет реплики по говорящим. Для фильтра используйте фото одного совершеннолетнего участника с его согласием; короткие появления, маленькие и смазанные лица могут быть пропущены.
+The interface shown in the demo is in Russian. The spoken language is set separately and can be Kazakh, Russian, or English.
 
-## Стек и выбор модели
+Searching for a name tells you **where it was said**. A separate reference-photo filter tells you **where a matching face is visible**. The filter does not know anyone's name, identify who is speaking, or authenticate anyone. ClipFind does not separate the transcript by speaker. Use a reference photo of one consenting adult. Brief appearances, small faces in wide shots, and blurry faces may be missed.
 
-| Часть приложения | Реализация |
+## Stack and model choices
+
+| Component | Implementation |
 |---|---|
-| Интерфейс и API | JavaScript, HTML/CSS, Python 3.12, FastAPI, Uvicorn |
-| Извлечение звука и монтаж | FFmpeg, FFprobe; экспорт H.264/AAC |
-| Казахский, явно выбранный язык | FastConformer Hybrid Large, ONNX-экспорт CTC от OpenVoiceOS, ONNX Runtime CPU |
-| Русский и английский | Whisper large-v3-turbo через faster-whisper / CTranslate2; CPU или настроенная CUDA |
-| Поиск по смыслу | Локальная multilingual-e5-small; точный поиск и словоформы работают без E5 |
-| Фильтр присутствия в кадре | OpenCV, YuNet + SFace, без записи эмбеддингов лиц на диск |
+| Interface and API | JavaScript, HTML/CSS, Python 3.12, FastAPI, and Uvicorn |
+| Audio extraction and clip export | FFmpeg and FFprobe; H.264/AAC output |
+| Kazakh (when explicitly selected) | FastConformer Hybrid Large, using OpenVoiceOS's ONNX CTC export and ONNX Runtime on CPU |
+| Russian and English | Whisper large-v3-turbo through faster-whisper / CTranslate2 on CPU or a configured CUDA setup |
+| Semantic search | Local multilingual-e5-small; exact and word-form search do not require it |
+| Face-in-frame filter | OpenCV, YuNet, and SFace; face embeddings are not written to disk |
 
-**Почему FastConformer для казахского:** на одних и тех же 12 казахских записях FLEURS вариант ClipFind с VAD показал **14,04% WER** против **25,44%** у Whisper Turbo и сохранил **10/12** контрольных фраз против **8/12**. Turbo был точнее по русскому WER (4,12% против 11,11% у FastConformer без VAD), поэтому остался для русского; для английского измерен Turbo. Это небольшая выборка читаемой речи, а не гарантия точности на интервью. [Протокол, конкретные записи и альтернативы](benchmarks/README.md).
+**Why FastConformer for Kazakh?** On the same 12 Kazakh FLEURS recordings, the ClipFind FastConformer pipeline with voice activity detection scored **14.04% word error rate (WER)** against **25.44%** for Whisper Turbo, and recovered **10/12** test phrases versus **8/12**. Whisper Turbo scored a lower WER in the Russian sample (4.12% versus 11.11% for FastConformer without VAD), so it remains the Russian model. The English run used Turbo. These are small read-speech samples, not a guarantee of performance on interviews. See the [test protocol, recordings and alternatives](benchmarks/README.md).
 
-Автоопределение в Whisper выбирает один язык. Ветка kazakh/russian beta, если она доступна в интерфейсе, не входит в заявленные результаты по казахскому, русскому и английскому.
+Whisper auto-detection selects one language. The optional Kazakh/Russian mixed-speech beta is not covered by the reported single-language results.
 
-## Установка и запуск на Windows
+## Install and run on Windows
 
-Нужны **Python 3.12** и **FFmpeg / FFprobe** в `PATH`. В PowerShell из корня репозитория:
+Install **Python 3.12** and make sure **FFmpeg and FFprobe** are on your `PATH`. In PowerShell, from the repository root:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -55,23 +55,23 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe setup_models.py
 ```
 
-Откройте `Start ClipFind.cmd` или выполните:
+Open `Start ClipFind.cmd` or run:
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8876
 ```
 
-Перейдите на [127.0.0.1:8876](http://127.0.0.1:8876). Интернет нужен для установки зависимостей и начального скачивания весов; для обработки записи после установки он не нужен. Без CUDA работает CPU. Чтобы закрепить CPU для Whisper, перед запуском задайте `$env:CLIPFIND_ASR_DEVICE = "cpu"`.
+Open [127.0.0.1:8876](http://127.0.0.1:8876). Internet access is needed to install dependencies and download the model weights once. Processing works offline after setup. CUDA is optional; set `$env:CLIPFIND_ASR_DEVICE = "cpu"` before launch to force Whisper to run on CPU.
 
-## Что сохраняется
+## Local storage and limits
 
-- По умолчанию лимит **4 ГиБ на видео** и **2 часа** длительности. Настраивается размер через `CLIPFIND_UPLOAD_LIMIT_MIB`. ClipFind проверяет свободное место, обрабатывает задачи последовательно и позволяет отменить загрузку или обработку.
-- После отмены или ошибки рабочая копия удаляется. При успехе несохранённая копия нужна для просмотра и нарезки; удалите её в интерфейсе или штатно остановите сервер. После принудительного завершения временные файлы могут остаться.
-- «Сохранить на этом ПК» хранит отдельную копию видео и правок в локальном проекте. Удаление проекта не удаляет исходник. Эталонное фото удаляется после поиска и не сохраняется в проекте.
-- Сервис слушает только `127.0.0.1`; его не следует открывать в интернет. Исходные тестовые записи, лица, аудио и веса моделей не входят в репозиторий.
+- The default limit is **4 GiB and 2 hours per video**. Change the file-size limit with `CLIPFIND_UPLOAD_LIMIT_MIB`. ClipFind checks available disk space, processes jobs one at a time, and lets you cancel uploads or processing.
+- Failed or cancelled jobs remove the working copy. Completed, unsaved copies are retained for playback and export; remove them in the interface or shut down the server normally. A forced stop can leave temporary files behind.
+- Saving a project keeps a separate local copy of the video and any transcript edits. Deleting that project does not delete the source file. The reference photo is removed after searching and is not saved with the project.
+- The server listens on `127.0.0.1` only and is not intended to be exposed to the internet. Private test recordings, facial data, and model weights are not included in this repository.
 
-Регрессия приложения: `python -m unittest discover -s tests -v` в среде проекта. Для тестов на моделях нужны локальные веса.
+Run the regression suite with `python -m unittest discover -s tests -v` in the project environment. Model-dependent tests need the relevant local weights.
 
-## Лицензия
+## License
 
-Код ClipFind распространяется по [лицензии MIT](LICENSE). Веса моделей и сторонние материалы сохраняют свои условия лицензирования.
+ClipFind source code is available under the [MIT License](LICENSE). Model weights and third-party materials retain their own license terms.
