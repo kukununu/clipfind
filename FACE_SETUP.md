@@ -1,32 +1,45 @@
-# Кадрдағы адамды фотосурет арқылы іздеу
+# Local face-in-frame filter
 
-[Русская версия](FACE_SETUP.ru.md) · [English](FACE_SETUP.en.md) · [Жобаға оралу](README.md)
+This is an optional editorial index, not face authentication, speaker recognition or
+a list of everyone in the video. Use a reference photo whose subject has agreed to
+this use. A positive result means the model found a visually similar face in a
+sampled frame; it does not mean that person was speaking.
 
-Бұл монтажға көмектесетін қосымша сүзгі. Ол адамның жеке басын растамайды, кім сөйлеп тұрғанын анықтамайды және бейнедегі барлық адамды тізіп бермейді. Адамның келісімімен берілген фотосуретті пайдаланыңыз. Нәтиже модель тексерген кадрдан ұқсас бет тапқанын ғана білдіреді.
+## Setup
 
-## Орнату
-
-Windows жүйесінде Python 3.12, `opencv-python-headless==5.1.0.95` және NumPy нұсқалары тексерілді. OpenCV ортаңызда болмаса:
+Python 3.12 on Windows was tested with `opencv-python-headless==5.1.0.95` and
+NumPy. If OpenCV is not installed in your environment:
 
 ```powershell
 python -m pip install opencv-python-headless==5.1.0.95
 ```
 
-Төмендегі екі модель файлын қолданба жанындағы `models/faces/` бумасына салыңыз. Тек модель файлдарын жүктеңіз, бейне, фотосурет не бет үлгілерін жүктеудің қажеті жоқ.
+Put both weights in `models/faces/` next to the application. Download only the
+weights, not any video, photos or templates:
 
-| Модель және дереккөз | SHA-256 |
+| Weight and source | SHA-256 |
 | --- | --- |
-| [YuNet: динамикалық өлшемді ONNX](https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx) ([MIT](https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/LICENSE)) | ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0 |
-| [SFace: float ONNX](https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx) ([Apache 2.0](https://github.com/opencv/opencv_zoo/blob/main/models/face_recognition_sface/LICENSE)) | 0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79 |
+| [YuNet dynamic-shape ONNX](https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2026may.onnx) ([MIT](https://github.com/opencv/opencv_zoo/blob/main/models/face_detection_yunet/LICENSE)) | ebafce4e3c118d6554634be5c27ab333b4c047a9a8c3faf1d7cf93101c22f0f0 |
+| [SFace float ONNX](https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_recognition_sface/face_recognition_sface_2021dec.onnx) ([Apache 2.0](https://github.com/opencv/opencv_zoo/blob/main/models/face_recognition_sface/LICENSE)) | 0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79 |
 
 ```powershell
 python face_scan.py sample.mp4 reference.jpg
 ```
 
-Пәрмен бейне басынан есептелетін уақыт белгілерін секундпен, JSON тізімі түрінде шығарады. Python-дағы қосымша орындалу барысы функциясына 0–100 аралығындағы бүтін сандар беріледі. Қолданбаның индексіне тек кадр таңдау туралы қысқаша мәлімет пен уақыт белгілері қажет. Сканерлеу кезінде беттің сандық сипаттамалары тек жедел жадта болады.
+The command emits a JSON list of relative timestamps in seconds. The optional
+Python progress callback gets integers 0–100. Only lightweight sampling metadata
+and the returned timestamps need to enter the app's index. The face model
+templates live only in memory during the scan.
 
-## Шектеулер
+## Limits
 
-- Әдетте секундына бір кадр алынады, бір бейнеден ең көбі 1 800 кадр тексеріледі. Сондықтан ұзақ бейнеде кадрлар сирегірек алынады. Монтаждағы кадр ауысымы өткізіліп кетуі мүмкін, ал кадр жиілігі өзгеріп тұрса, уақыт белгілері жуық болады.
-- Фотода бір адамның беті анық көрінуі керек. Кішкентай, жартылай жабық немесе қырынан көрінген беттер табылмай қалуы мүмкін. Қате сәйкестік те болуы ықтимал. Бос нәтиже адамның кадрда болмағанын дәлелдемейді.
-- Косинустық ұқсастықтың 0,45 шегі бастапқы ереже ғана. Ол өлшенген қате үлесі, ықтималдық немесе адамның камера алдында тұрғанын тексеру тәсілі емес. Бұл прототипті есікке кіру не аккаунтты растау үшін қолданбаңыз.
+- One frame per second for typical videos; at most 1,800 frames across the
+  input, so longer recordings are sampled more sparsely. Shot boundaries can
+  be missed and timestamps are approximate for variable frame rate videos.
+- The reference must be a clear picture of one face. Small, occluded or
+  profile faces may be missed. There may be false matches. Do not treat an
+  empty list as proof nobody appeared.
+- The cosine threshold (0.45) is an initial heuristic. It is not a measured
+  error rate, a probability, or a liveness check. Do not use this prototype
+  for door access or account verification.
+
