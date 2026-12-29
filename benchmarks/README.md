@@ -28,10 +28,10 @@
 ```powershell
 $rev = '70bb2e84b976b7e960aa89f1c648e09c59f894dd'
 $turbo = python -c "from app import model_path; print(model_path())"
-python -X utf8 benchmark_asr.py --revision $rev --model-path $turbo --languages kk ru
-python -X utf8 benchmark_fastconformer.py
-python -X utf8 benchmark_fastconformer_app.py
-python -X utf8 benchmark_asr.py --revision $rev --model-path $turbo --languages en --output benchmark_asr_en.json
+python -X utf8 -m benchmarks.benchmark_asr --revision $rev --model-path $turbo --languages kk ru
+python -X utf8 -m benchmarks.benchmark_fastconformer
+python -X utf8 -m benchmarks.benchmark_fastconformer_app
+python -X utf8 -m benchmarks.benchmark_asr --revision $rev --model-path $turbo --languages en --output benchmarks/benchmark_asr_en.json
 ```
 
 Бенчмарк скачивает открытый набор только для локального замера. $turbo указывает на ту же закреплённую версию весов, что и ClipFind.
@@ -46,7 +46,7 @@ python -X utf8 benchmark_asr.py --revision $rev --model-path $turbo --languages 
 | Словоформы | 8/15 | 9/15 |
 | По смыслу, multilingual‑e5‑small | 13/15 | 14/15 |
 
-Воспроизведение: `python -X utf8 benchmark_clip_search.py`.
+Воспроизведение: `python -X utf8 -m benchmarks.benchmark_clip_search`.
 
 **Независимый контроль на записи:** на 15-минутном отрывке интервью Дона Петтита три запроса взяли из [опубликованных субтитров NASA](https://images-assets.nasa.gov/video/iss071m262291359_Interviews_with_Expedition_71-72_Flight_Engineer_Don_Pettit_240816/iss071m262291359_Interviews_with_Expedition_71-72_Flight_Engineer_Don_Pettit_240816.srt), а не из текста ClipFind. Нужный таймкод **0/3** раз попал в Top‑3 смыслового поиска, поэтому экспорт клипов по найденным попаданиям в этом прогоне не проверен. Сравнение расшифровки с субтитрами дало **26,96% WER (326/1209)**. Авторство и качество субтитров независимо не проверялись, границы фрагмента и правила транскрипции могли повлиять на расхождение. Это не вручную размеченный эталон, не результат на всех интервью и не основание вычислять среднюю точность поиска.
 

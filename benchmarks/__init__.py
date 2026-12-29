@@ -1,0 +1,1 @@
+"""ClipFind benchmark entry points."""

@@ -1,0 +1,1 @@
+"""ClipFind regression tests."""
