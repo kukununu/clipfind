@@ -1,7 +1,8 @@
 @echo off
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (
-  echo Setup required. Open README.md.
+  chcp 65001 >nul
+  echo Алдымен орнату қажет. README.md файлын ашыңыз.
   pause
   exit /b 1
 )
